@@ -1,0 +1,29 @@
+﻿{"segment_id": 2, "subject": "photosynthesis", "verb": "capture", "object": "energy", "confidence": 0.8}
+{"segment_id": 3, "subject": "act", "verb": "capture", "object": "energy", "confidence": 0.75}
+{"segment_id": 4, "subject": "act", "verb": "build", "object": "food", "confidence": 0.75}
+{"segment_id":5,"subject":"thylakoid","verb":"capture","object":"light-energy","confidence":0.85}
+{"segment_id":6,"subject":"thylakoid","verb":"convert","object":"chemical-energy","confidence":0.8}
+{"segment_id":7,"subject":"photosystem-II","verb":"catalyze","object":"water-splitting","confidence":0.85}
+{"segment_id": 8, "subject": "water-splitting", "verb": "release", "object": "oxygen", "confidence": 0.85}
+{"segment_id": 9, "subject": "water-splitting", "verb": "release", "object": "proton", "confidence": 0.8}
+{"segment_id": 10, "subject": "electron-transport", "verb": "pump", "object": "proton", "confidence": 0.8}
+{"segment_id": 11, "subject": "gradient", "verb": "store", "object": "energy", "confidence": 0.75}
+{"segment_id": 12, "subject": "atp synthase", "verb": "drive", "object": "attachment", "confidence": 0.75}
+{"segment_id": 13, "subject": "phosphate group", "verb": "create", "object": "adenosine-triphosphate", "confidence": 0.8}
+{"segment_id": 14, "subject": "photon", "verb": "re-energize", "object": "electron", "confidence": 0.75}
+{"segment_id": 15, "subject": "electron", "verb": "transfer", "object": "ferredoxin", "confidence": 0.8}
+{"segment_id": 16, "subject": "electron", "verb": "transfer", "object": "NADP", "confidence": 0.8}
+{"segment_id": 17, "subject": "light-reaction", "verb": "produce", "object": "adenosine-triphosphate", "confidence": 0.85}
+{"segment_id":18,"subject":"light-reaction","verb":"produce","object":"NADPH","confidence":0.85}
+{"segment_id": 19, "subject": "light-reaction", "verb": "release", "object": "oxygen", "confidence": 0.8}
+{"segment_id":20,"subject":"RuBisCO","verb":"attach","object":"carbon-dioxide","confidence":0.85}
+{"segment_id": 21, "subject": "carbon-dioxide", "verb": "split", "object": "3-phosphoglycerate", "confidence": 0.75}
+{"segment_id": 22, "subject": "adenosine-triphosphate", "verb": "provide", "object": "energy", "confidence": 0.75}
+{"segment_id":23,"subject":"NADPH","verb":"provide","object":"electron","confidence":0.8}
+{"segment_id":24,"subject":"3-phosphoglycerate","verb":"convert","object":"G3P","confidence":0.8}
+{"segment_id":25,"subject":"G3P","verb":"regenerate","object":"ribulose-bisphosphate","confidence":0.75}
+{"segment_id":26,"subject":"light-reaction","verb":"convert","object":"energy","confidence":0.85}
+{"segment_id": 27, "subject": "calvin cycle", "verb": "use", "object": "adenosine-triphosphate", "confidence": 0.8}
+{"segment_id":28,"subject":"calvin cycle","verb":"use","object":"NADPH","confidence":0.8}
+{"segment_id": 29, "subject": "calvin cycle", "verb": "fix", "object": "carbon-dioxide", "confidence": 0.85}
+{"segment_id": 30, "subject": "photosynthesis", "verb": "transform", "object": "food", "confidence": 0.75}

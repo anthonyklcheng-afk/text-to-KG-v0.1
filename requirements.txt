@@ -1,0 +1,17 @@
+# Core dependencies for text-to-KG-v0.1
+
+# Graph building & visualization
+networkx>=3.0
+pyvis>=0.3.0
+
+# NLP utilities
+spacy>=3.5.0
+
+# Utilities
+pyyaml>=6.0
+python-dotenv>=0.21.0
+
+# Development (optional)
+pytest>=7.0
+pytest-cov>=4.0
+black>=23.0

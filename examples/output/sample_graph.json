@@ -1,0 +1,668 @@
+{
+  "graph": {
+    "nodes": [
+      {
+        "id": "act",
+        "in_degree": 0,
+        "out_degree": 2,
+        "frequency": 2,
+        "aggregated_confidence": 0.75
+      },
+      {
+        "id": "energy",
+        "in_degree": 4,
+        "out_degree": 0,
+        "frequency": 4,
+        "aggregated_confidence": 0.78
+      },
+      {
+        "id": "food",
+        "in_degree": 2,
+        "out_degree": 0,
+        "frequency": 2,
+        "aggregated_confidence": 0.75
+      },
+      {
+        "id": "thylakoid",
+        "in_degree": 0,
+        "out_degree": 2,
+        "frequency": 2,
+        "aggregated_confidence": 0.82
+      },
+      {
+        "id": "light-energy",
+        "in_degree": 1,
+        "out_degree": 0,
+        "frequency": 1,
+        "aggregated_confidence": 0.85
+      },
+      {
+        "id": "chemical-energy",
+        "in_degree": 1,
+        "out_degree": 0,
+        "frequency": 1,
+        "aggregated_confidence": 0.8
+      },
+      {
+        "id": "photosystem-II",
+        "in_degree": 0,
+        "out_degree": 1,
+        "frequency": 1,
+        "aggregated_confidence": 0.85
+      },
+      {
+        "id": "water-splitting",
+        "in_degree": 1,
+        "out_degree": 2,
+        "frequency": 3,
+        "aggregated_confidence": 0.83
+      },
+      {
+        "id": "oxygen",
+        "in_degree": 2,
+        "out_degree": 0,
+        "frequency": 2,
+        "aggregated_confidence": 0.82
+      },
+      {
+        "id": "proton",
+        "in_degree": 2,
+        "out_degree": 0,
+        "frequency": 2,
+        "aggregated_confidence": 0.8
+      },
+      {
+        "id": "electron-transport",
+        "in_degree": 0,
+        "out_degree": 1,
+        "frequency": 1,
+        "aggregated_confidence": 0.8
+      },
+      {
+        "id": "gradient",
+        "in_degree": 0,
+        "out_degree": 1,
+        "frequency": 1,
+        "aggregated_confidence": 0.75
+      },
+      {
+        "id": "atp synthase",
+        "in_degree": 0,
+        "out_degree": 1,
+        "frequency": 1,
+        "aggregated_confidence": 0.75
+      },
+      {
+        "id": "attachment",
+        "in_degree": 1,
+        "out_degree": 0,
+        "frequency": 1,
+        "aggregated_confidence": 0.75
+      },
+      {
+        "id": "phosphate group",
+        "in_degree": 0,
+        "out_degree": 1,
+        "frequency": 1,
+        "aggregated_confidence": 0.8
+      },
+      {
+        "id": "adenosine-triphosphate",
+        "in_degree": 3,
+        "out_degree": 1,
+        "frequency": 4,
+        "aggregated_confidence": 0.8
+      },
+      {
+        "id": "photon",
+        "in_degree": 0,
+        "out_degree": 1,
+        "frequency": 1,
+        "aggregated_confidence": 0.75
+      },
+      {
+        "id": "electron",
+        "in_degree": 2,
+        "out_degree": 2,
+        "frequency": 4,
+        "aggregated_confidence": 0.79
+      },
+      {
+        "id": "ferredoxin",
+        "in_degree": 1,
+        "out_degree": 0,
+        "frequency": 1,
+        "aggregated_confidence": 0.8
+      },
+      {
+        "id": "NADP",
+        "in_degree": 1,
+        "out_degree": 0,
+        "frequency": 1,
+        "aggregated_confidence": 0.8
+      },
+      {
+        "id": "light-reaction",
+        "in_degree": 0,
+        "out_degree": 4,
+        "frequency": 4,
+        "aggregated_confidence": 0.84
+      },
+      {
+        "id": "NADPH",
+        "in_degree": 2,
+        "out_degree": 1,
+        "frequency": 3,
+        "aggregated_confidence": 0.82
+      },
+      {
+        "id": "RuBisCO",
+        "in_degree": 0,
+        "out_degree": 1,
+        "frequency": 1,
+        "aggregated_confidence": 0.85
+      },
+      {
+        "id": "carbon-dioxide",
+        "in_degree": 2,
+        "out_degree": 1,
+        "frequency": 3,
+        "aggregated_confidence": 0.82
+      },
+      {
+        "id": "3-phosphoglycerate",
+        "in_degree": 1,
+        "out_degree": 1,
+        "frequency": 2,
+        "aggregated_confidence": 0.78
+      },
+      {
+        "id": "G3P",
+        "in_degree": 1,
+        "out_degree": 1,
+        "frequency": 2,
+        "aggregated_confidence": 0.78
+      },
+      {
+        "id": "ribulose-bisphosphate",
+        "in_degree": 1,
+        "out_degree": 0,
+        "frequency": 1,
+        "aggregated_confidence": 0.75
+      },
+      {
+        "id": "calvin cycle",
+        "in_degree": 0,
+        "out_degree": 3,
+        "frequency": 3,
+        "aggregated_confidence": 0.82
+      },
+      {
+        "id": "photosynthesis",
+        "in_degree": 0,
+        "out_degree": 1,
+        "frequency": 1,
+        "aggregated_confidence": 0.75
+      }
+    ],
+    "edges": [
+      {
+        "source": "act",
+        "target": "energy",
+        "verb": "capture",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.75,
+        "instances": [
+          {
+            "subject": "act",
+            "verb": "capture",
+            "object": "energy",
+            "confidence": 0.75
+          }
+        ]
+      },
+      {
+        "source": "act",
+        "target": "food",
+        "verb": "build",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.75,
+        "instances": [
+          {
+            "subject": "act",
+            "verb": "build",
+            "object": "food",
+            "confidence": 0.75
+          }
+        ]
+      },
+      {
+        "source": "thylakoid",
+        "target": "light-energy",
+        "verb": "capture",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.85,
+        "instances": [
+          {
+            "subject": "thylakoid",
+            "verb": "capture",
+            "object": "light-energy",
+            "confidence": 0.85
+          }
+        ]
+      },
+      {
+        "source": "thylakoid",
+        "target": "chemical-energy",
+        "verb": "convert",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.8,
+        "instances": [
+          {
+            "subject": "thylakoid",
+            "verb": "convert",
+            "object": "chemical-energy",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "source": "photosystem-II",
+        "target": "water-splitting",
+        "verb": "catalyze",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.85,
+        "instances": [
+          {
+            "subject": "photosystem-II",
+            "verb": "catalyze",
+            "object": "water-splitting",
+            "confidence": 0.85
+          }
+        ]
+      },
+      {
+        "source": "water-splitting",
+        "target": "oxygen",
+        "verb": "release",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.85,
+        "instances": [
+          {
+            "subject": "water-splitting",
+            "verb": "release",
+            "object": "oxygen",
+            "confidence": 0.85
+          }
+        ]
+      },
+      {
+        "source": "water-splitting",
+        "target": "proton",
+        "verb": "release",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.8,
+        "instances": [
+          {
+            "subject": "water-splitting",
+            "verb": "release",
+            "object": "proton",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "source": "electron-transport",
+        "target": "proton",
+        "verb": "pump",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.8,
+        "instances": [
+          {
+            "subject": "electron-transport",
+            "verb": "pump",
+            "object": "proton",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "source": "gradient",
+        "target": "energy",
+        "verb": "store",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.75,
+        "instances": [
+          {
+            "subject": "gradient",
+            "verb": "store",
+            "object": "energy",
+            "confidence": 0.75
+          }
+        ]
+      },
+      {
+        "source": "atp synthase",
+        "target": "attachment",
+        "verb": "drive",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.75,
+        "instances": [
+          {
+            "subject": "atp synthase",
+            "verb": "drive",
+            "object": "attachment",
+            "confidence": 0.75
+          }
+        ]
+      },
+      {
+        "source": "phosphate group",
+        "target": "adenosine-triphosphate",
+        "verb": "create",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.8,
+        "instances": [
+          {
+            "subject": "phosphate group",
+            "verb": "create",
+            "object": "adenosine-triphosphate",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "source": "photon",
+        "target": "electron",
+        "verb": "re-energize",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.75,
+        "instances": [
+          {
+            "subject": "photon",
+            "verb": "re-energize",
+            "object": "electron",
+            "confidence": 0.75
+          }
+        ]
+      },
+      {
+        "source": "electron",
+        "target": "ferredoxin",
+        "verb": "transfer",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.8,
+        "instances": [
+          {
+            "subject": "electron",
+            "verb": "transfer",
+            "object": "ferredoxin",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "source": "electron",
+        "target": "NADP",
+        "verb": "transfer",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.8,
+        "instances": [
+          {
+            "subject": "electron",
+            "verb": "transfer",
+            "object": "NADP",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "source": "light-reaction",
+        "target": "adenosine-triphosphate",
+        "verb": "produce",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.85,
+        "instances": [
+          {
+            "subject": "light-reaction",
+            "verb": "produce",
+            "object": "adenosine-triphosphate",
+            "confidence": 0.85
+          }
+        ]
+      },
+      {
+        "source": "light-reaction",
+        "target": "NADPH",
+        "verb": "produce",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.85,
+        "instances": [
+          {
+            "subject": "light-reaction",
+            "verb": "produce",
+            "object": "NADPH",
+            "confidence": 0.85
+          }
+        ]
+      },
+      {
+        "source": "light-reaction",
+        "target": "oxygen",
+        "verb": "release",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.8,
+        "instances": [
+          {
+            "subject": "light-reaction",
+            "verb": "release",
+            "object": "oxygen",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "source": "RuBisCO",
+        "target": "carbon-dioxide",
+        "verb": "attach",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.85,
+        "instances": [
+          {
+            "subject": "RuBisCO",
+            "verb": "attach",
+            "object": "carbon-dioxide",
+            "confidence": 0.85
+          }
+        ]
+      },
+      {
+        "source": "carbon-dioxide",
+        "target": "3-phosphoglycerate",
+        "verb": "split",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.75,
+        "instances": [
+          {
+            "subject": "carbon-dioxide",
+            "verb": "split",
+            "object": "3-phosphoglycerate",
+            "confidence": 0.75
+          }
+        ]
+      },
+      {
+        "source": "adenosine-triphosphate",
+        "target": "energy",
+        "verb": "provide",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.75,
+        "instances": [
+          {
+            "subject": "adenosine-triphosphate",
+            "verb": "provide",
+            "object": "energy",
+            "confidence": 0.75
+          }
+        ]
+      },
+      {
+        "source": "NADPH",
+        "target": "electron",
+        "verb": "provide",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.8,
+        "instances": [
+          {
+            "subject": "NADPH",
+            "verb": "provide",
+            "object": "electron",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "source": "3-phosphoglycerate",
+        "target": "G3P",
+        "verb": "convert",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.8,
+        "instances": [
+          {
+            "subject": "3-phosphoglycerate",
+            "verb": "convert",
+            "object": "G3P",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "source": "G3P",
+        "target": "ribulose-bisphosphate",
+        "verb": "regenerate",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.75,
+        "instances": [
+          {
+            "subject": "G3P",
+            "verb": "regenerate",
+            "object": "ribulose-bisphosphate",
+            "confidence": 0.75
+          }
+        ]
+      },
+      {
+        "source": "light-reaction",
+        "target": "energy",
+        "verb": "convert",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.85,
+        "instances": [
+          {
+            "subject": "light-reaction",
+            "verb": "convert",
+            "object": "energy",
+            "confidence": 0.85
+          }
+        ]
+      },
+      {
+        "source": "calvin cycle",
+        "target": "adenosine-triphosphate",
+        "verb": "use",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.8,
+        "instances": [
+          {
+            "subject": "calvin cycle",
+            "verb": "use",
+            "object": "adenosine-triphosphate",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "source": "calvin cycle",
+        "target": "NADPH",
+        "verb": "use",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.8,
+        "instances": [
+          {
+            "subject": "calvin cycle",
+            "verb": "use",
+            "object": "NADPH",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "source": "calvin cycle",
+        "target": "carbon-dioxide",
+        "verb": "fix",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.85,
+        "instances": [
+          {
+            "subject": "calvin cycle",
+            "verb": "fix",
+            "object": "carbon-dioxide",
+            "confidence": 0.85
+          }
+        ]
+      },
+      {
+        "source": "photosynthesis",
+        "target": "food",
+        "verb": "transform",
+        "count": 1,
+        "weight": 0.04,
+        "aggregated_confidence": 0.75,
+        "instances": [
+          {
+            "subject": "photosynthesis",
+            "verb": "transform",
+            "object": "food",
+            "confidence": 0.75
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "total_triples_input": 28,
+    "unique_nodes": 29,
+    "unique_edges": 28,
+    "total_edges": 28,
+    "avg_node_degree": 0.97,
+    "graph_density": 0.0345,
+    "connected_components": 3
+  }
+}

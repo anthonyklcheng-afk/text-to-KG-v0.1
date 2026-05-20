@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "text-to-KG-v0.1: Text-to-Knowledge-Graph Pipeline"
+authors:
+  - family-names: "CHENG"
+    given-names: "Ka Lok"
+    affiliation: "Faculty of Education, The University of Hong Kong"
+version: 0.1.0
+date-released: 2026-05-20
+description: "Extract semantic subject-verb-object triples from domain-specific text with 5-gate validation, resolve pronouns, and build knowledge graphs with network analysis"
+keywords:
+  - "text extraction"
+  - "semantic triples"
+  - "knowledge graphs"
+  - "natural language processing"
+  - "semantic role labeling"
+  - "knowledge representation"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/hku-faculty-education/text-to-KG-v0.1"
+repository-artifact: "https://github.com/hku-faculty-education/text-to-KG-v0.1/releases"

@@ -1,0 +1,15 @@
+{"segment_id": 1, "is_sentence": false, "text": "Of course!"}
+{"segment_id": 2, "is_sentence": true, "text": "It's great to hear you're diving into photosynthesis with such a detailed textbook."}
+{"segment_id": 3, "is_sentence": true, "text": "Let's break down the light and dark reactions step-by-step."}
+{"segment_id": 4, "is_sentence": true, "text": "Think of photosynthesis as a two-act play in the chloroplast:"}
+{"segment_id": 5, "is_sentence": true, "text": "the first act captures energy, and the second uses it to build food."}
+{"segment_id": 6, "is_sentence": false, "text": "Act I: The Light Reactions (The Energy Capture Phase)"}
+{"segment_id": 7, "is_sentence": true, "text": "This first set of reactions happens in the thylakoid membranes, which are like stacked pancakes inside the chloroplast."}
+{"segment_id": 8, "is_sentence": true, "text": "Their job is to capture light energy and convert it into chemical energy."}
+{"segment_id": 9, "is_sentence": true, "text": "The key players here are chlorophyll (the green pigment that absorbs light) and two protein complexes called Photosystem II (PSII) and Photosystem I (PSI)."}
+{"segment_id": 10, "is_sentence": true, "text": "Here\u2019s the step-by-step flow:"}
+{"segment_id": 11, "is_sentence": false, "text": "1. Light Absorption:"}
+{"segment_id": 12, "is_sentence": true, "text": "A photon of light strikes a chlorophyll molecule in PSII, exciting an electron to a higher energy level."}
+{"segment_id": 13, "is_sentence": false, "text": "2. Water Splitting (Photolysis):"}
+{"segment_id": 14, "is_sentence": true, "text": "This excited electron needs to be replaced."}
+{"segment_id": 15, "is_sentence": true, "text": "PSII catalyzes the splitting of a water molecule (H2O)."}

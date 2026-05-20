@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Graph Visualization - Core-Periphery Layout</title>
+    
+    <!-- Cytoscape.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #FAFAF8;
+            color: #2C3E50;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        
+        .sidebar {
+            width: 520px;
+            background: #F9F9F9;
+            padding: 32px;
+            overflow-y: auto;
+            border-right: 2px solid #D4CEBC;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-canvas {
+            flex: 1;
+            position: relative;
+            background: #F5F3F0;
+        }
+        
+        #cy {
+            width: 100%;
+            height: 100%;
+            background: #FAFAF8;
+        }
+        
+        .sidebar h1 {
+            font-size: 30px;
+            margin-bottom: 14px;
+            color: #2C5282;
+            font-weight: 700;
+        }
+        
+        .sidebar .subtitle {
+            font-size: 17px;
+            color: #555;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 14px;
+            font-size: 15px;
+            background: #2C5282;
+            color: #FFFFFF;
+            margin-bottom: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+        
+        .section {
+            margin-bottom: 36px;
+        }
+        
+        .section h2 {
+            font-size: 18px;
+            margin: 22px 0 16px 0;
+            color: #2C5282;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+        
+        .section h2:first-child {
+            margin-top: 0;
+        }
+        
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            font-size: 17px;
+            border-bottom: 1px solid #E8E8E8;
+        }
+        
+        .stat .label {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .stat .value {
+            color: #2C3E50;
+            font-weight: 700;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 16px;
+        }
+        
+        .hub-item {
+            padding: 14px 0;
+            font-size: 16px;
+            border-bottom: 1px solid #E8E8E8;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .hub-item .name {
+            color: #2C3E50;
+            font-weight: 700;
+            flex: 1;
+        }
+        
+        .hub-item .meta {
+            color: #888;
+            font-size: 15px;
+            text-align: right;
+        }
+        
+        .legend {
+            margin: 18px 0;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            font-size: 16px;
+        }
+        
+        .legend-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+        }
+        
+        .legend-label {
+            color: #555;
+            font-weight: 500;
+        }
+        
+        #node-info {
+            margin-top: 24px;
+            padding: 24px;
+            background: #EBF2F9;
+            border-radius: 10px;
+            border-left: 6px solid #2C5282;
+            font-size: 16px;
+            min-height: 140px;
+            color: #2C3E50;
+        }
+        
+        #node-info .empty {
+            color: #888;
+            font-style: italic;
+        }
+        
+        #node-info .node-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2C5282;
+            margin-bottom: 14px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+        
+        .info-label {
+            color: #666;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .info-value {
+            color: #2C3E50;
+            font-weight: 700;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 15px;
+        }
+        
+        /* Print styles */
+        @media print {
+            .sidebar {
+                background: white;
+                border-right: 1px solid #ccc;
+            }
+            
+            #cy {
+                background: white;
+            }
+            
+            body {
+                background: white;
+            }
+        }
+        
+        /* Scrollbar styling */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: #F5F3F0;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #D4CEBC;
+            border-radius: 3px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #C9A876;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="sidebar">
+        <div class="badge">Core-Periphery Analysis</div>
+        <h1>Knowledge Graph</h1>
+        <p class="subtitle">Force-directed layout with degree-weighted repulsion</p>
+        
+        <div class="section">
+            <h2>Network Metrics</h2>
+            <div class="stat"><span class="label">Nodes</span><span class="value">29</span></div>
+            <div class="stat"><span class="label">Unique Edges</span><span class="value">28</span></div>
+            <div class="stat"><span class="label">Edge Instances</span><span class="value">28</span></div>
+            <div class="stat"><span class="label">Density</span><span class="value">0.0345</span></div>
+            <div class="stat"><span class="label">Avg Degree</span><span class="value">1.93</span></div>
+            <div class="stat"><span class="label">Avg Confidence</span><span class="value">0.8</span></div>
+        </div>
+        
+        <div class="section">
+            <h2>Hub Nodes (Core)</h2>
+            <div class="hub-item">
+                <span class="name">energy</span>
+                <span class="meta">deg=4 | conf=0.78</span>
+            </div><div class="hub-item">
+                <span class="name">adenosine-triphosphate</span>
+                <span class="meta">deg=4 | conf=0.8</span>
+            </div><div class="hub-item">
+                <span class="name">electron</span>
+                <span class="meta">deg=4 | conf=0.79</span>
+            </div><div class="hub-item">
+                <span class="name">light-reaction</span>
+                <span class="meta">deg=4 | conf=0.84</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Legend</h2>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: #2C5282;"></div>
+                    <span class="legend-label"><strong>Hub</strong> — Core, highest degree</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: #4A90A4;"></div>
+                    <span class="legend-label"><strong>Producer</strong> — High out-degree</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: #6B8E6F;"></div>
+                    <span class="legend-label"><strong>Consumer</strong> — High in-degree</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: #5A6C7D;"></div>
+                    <span class="legend-label"><strong>Connector</strong> — Balanced flow</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: #8B7355;"></div>
+                    <span class="legend-label"><strong>Placeholder</strong> — X nodes</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Node Details</h2>
+            <div id="node-info">
+                <span class="empty">Click a node to see details</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-canvas">
+        <div id="cy"></div>
+    </div>
+</div>
+
+<script>
+const nodesData = [
+  {
+    "data": {
+      "id": "act",
+      "label": "act",
+      "frequency": 2,
+      "in_degree": 0,
+      "out_degree": 2,
+      "confidence": 0.75,
+      "role": "producer",
+      "repulsion": 26.666666666666668
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 33.3,
+      "height": 33.3,
+      "label": "act",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "energy",
+      "label": "energy",
+      "frequency": 4,
+      "in_degree": 4,
+      "out_degree": 0,
+      "confidence": 0.78,
+      "role": "consumer",
+      "repulsion": 16.0
+    },
+    "style": {
+      "background-color": "#82C896",
+      "width": 60.0,
+      "height": 60.0,
+      "label": "energy",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "food",
+      "label": "food",
+      "frequency": 2,
+      "in_degree": 2,
+      "out_degree": 0,
+      "confidence": 0.75,
+      "role": "consumer",
+      "repulsion": 26.666666666666668
+    },
+    "style": {
+      "background-color": "#82C896",
+      "width": 33.3,
+      "height": 33.3,
+      "label": "food",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "thylakoid",
+      "label": "thylakoid",
+      "frequency": 2,
+      "in_degree": 0,
+      "out_degree": 2,
+      "confidence": 0.82,
+      "role": "producer",
+      "repulsion": 26.666666666666668
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 33.3,
+      "height": 33.3,
+      "label": "thylakoid",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "light-energy",
+      "label": "light-energy",
+      "frequency": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "confidence": 0.85,
+      "role": "consumer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#82C896",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "light-energy",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "chemical-energy",
+      "label": "chemical-energy",
+      "frequency": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "confidence": 0.8,
+      "role": "consumer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#82C896",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "chemical-energy",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "photosystem-II",
+      "label": "photosystem-II",
+      "frequency": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "confidence": 0.85,
+      "role": "producer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "photosystem-II",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "water-splitting",
+      "label": "water-splitting",
+      "frequency": 3,
+      "in_degree": 1,
+      "out_degree": 2,
+      "confidence": 0.83,
+      "role": "regular",
+      "repulsion": 20.0
+    },
+    "style": {
+      "background-color": "#B0C4DE",
+      "width": 46.7,
+      "height": 46.7,
+      "label": "water-splitting",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "oxygen",
+      "label": "oxygen",
+      "frequency": 2,
+      "in_degree": 2,
+      "out_degree": 0,
+      "confidence": 0.82,
+      "role": "consumer",
+      "repulsion": 26.666666666666668
+    },
+    "style": {
+      "background-color": "#82C896",
+      "width": 33.3,
+      "height": 33.3,
+      "label": "oxygen",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "proton",
+      "label": "proton",
+      "frequency": 2,
+      "in_degree": 2,
+      "out_degree": 0,
+      "confidence": 0.8,
+      "role": "consumer",
+      "repulsion": 26.666666666666668
+    },
+    "style": {
+      "background-color": "#82C896",
+      "width": 33.3,
+      "height": 33.3,
+      "label": "proton",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "electron-transport",
+      "label": "electron-transport",
+      "frequency": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "confidence": 0.8,
+      "role": "producer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "electron-transport",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "gradient",
+      "label": "gradient",
+      "frequency": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "confidence": 0.75,
+      "role": "producer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "gradient",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "atp synthase",
+      "label": "atp synthase",
+      "frequency": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "confidence": 0.75,
+      "role": "producer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "atp synthase",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "attachment",
+      "label": "attachment",
+      "frequency": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "confidence": 0.75,
+      "role": "consumer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#82C896",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "attachment",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "phosphate group",
+      "label": "phosphate group",
+      "frequency": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "confidence": 0.8,
+      "role": "producer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "phosphate group",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "adenosine-triphosphate",
+      "label": "adenosine-triphosphate",
+      "frequency": 4,
+      "in_degree": 3,
+      "out_degree": 1,
+      "confidence": 0.8,
+      "role": "connector",
+      "repulsion": 16.0
+    },
+    "style": {
+      "background-color": "#95A5A6",
+      "width": 60.0,
+      "height": 60.0,
+      "label": "adenosine-triphosphate",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "photon",
+      "label": "photon",
+      "frequency": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "confidence": 0.75,
+      "role": "producer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "photon",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "electron",
+      "label": "electron",
+      "frequency": 4,
+      "in_degree": 2,
+      "out_degree": 2,
+      "confidence": 0.79,
+      "role": "connector",
+      "repulsion": 16.0
+    },
+    "style": {
+      "background-color": "#95A5A6",
+      "width": 60.0,
+      "height": 60.0,
+      "label": "electron",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "ferredoxin",
+      "label": "ferredoxin",
+      "frequency": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "confidence": 0.8,
+      "role": "consumer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#82C896",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "ferredoxin",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "NADP",
+      "label": "NADP",
+      "frequency": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "confidence": 0.8,
+      "role": "consumer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#82C896",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "NADP",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "light-reaction",
+      "label": "light-reaction",
+      "frequency": 4,
+      "in_degree": 0,
+      "out_degree": 4,
+      "confidence": 0.84,
+      "role": "producer",
+      "repulsion": 16.0
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 60.0,
+      "height": 60.0,
+      "label": "light-reaction",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "NADPH",
+      "label": "NADPH",
+      "frequency": 3,
+      "in_degree": 2,
+      "out_degree": 1,
+      "confidence": 0.82,
+      "role": "regular",
+      "repulsion": 20.0
+    },
+    "style": {
+      "background-color": "#B0C4DE",
+      "width": 46.7,
+      "height": 46.7,
+      "label": "NADPH",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "RuBisCO",
+      "label": "RuBisCO",
+      "frequency": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "confidence": 0.85,
+      "role": "producer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "RuBisCO",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "carbon-dioxide",
+      "label": "carbon-dioxide",
+      "frequency": 3,
+      "in_degree": 2,
+      "out_degree": 1,
+      "confidence": 0.82,
+      "role": "regular",
+      "repulsion": 20.0
+    },
+    "style": {
+      "background-color": "#B0C4DE",
+      "width": 46.7,
+      "height": 46.7,
+      "label": "carbon-dioxide",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "3-phosphoglycerate",
+      "label": "3-phosphoglycerate",
+      "frequency": 2,
+      "in_degree": 1,
+      "out_degree": 1,
+      "confidence": 0.78,
+      "role": "regular",
+      "repulsion": 26.666666666666668
+    },
+    "style": {
+      "background-color": "#B0C4DE",
+      "width": 33.3,
+      "height": 33.3,
+      "label": "3-phosphoglycerate",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "G3P",
+      "label": "G3P",
+      "frequency": 2,
+      "in_degree": 1,
+      "out_degree": 1,
+      "confidence": 0.78,
+      "role": "regular",
+      "repulsion": 26.666666666666668
+    },
+    "style": {
+      "background-color": "#B0C4DE",
+      "width": 33.3,
+      "height": 33.3,
+      "label": "G3P",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "ribulose-bisphosphate",
+      "label": "ribulose-bisphosphate",
+      "frequency": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "confidence": 0.75,
+      "role": "consumer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#82C896",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "ribulose-bisphosphate",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "calvin cycle",
+      "label": "calvin cycle",
+      "frequency": 3,
+      "in_degree": 0,
+      "out_degree": 3,
+      "confidence": 0.82,
+      "role": "producer",
+      "repulsion": 20.0
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 46.7,
+      "height": 46.7,
+      "label": "calvin cycle",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  },
+  {
+    "data": {
+      "id": "photosynthesis",
+      "label": "photosynthesis",
+      "frequency": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "confidence": 0.75,
+      "role": "producer",
+      "repulsion": 40.0
+    },
+    "style": {
+      "background-color": "#7DB3D5",
+      "width": 20.0,
+      "height": 20.0,
+      "label": "photosynthesis",
+      "border-color": "#2C3E50",
+      "border-width": "1.5px"
+    }
+  }
+];
+const edgesData = [
+  {
+    "data": {
+      "id": "act-capture-energy",
+      "source": "act",
+      "target": "energy",
+      "label": "capture",
+      "count": 1,
+      "confidence": 0.75
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "act-build-food",
+      "source": "act",
+      "target": "food",
+      "label": "build",
+      "count": 1,
+      "confidence": 0.75
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "thylakoid-capture-light-energy",
+      "source": "thylakoid",
+      "target": "light-energy",
+      "label": "capture",
+      "count": 1,
+      "confidence": 0.85
+    },
+    "style": {
+      "line-color": "#3A5F7D",
+      "width": 2.3,
+      "target-arrow-color": "#3A5F7D",
+      "label": "capture"
+    }
+  },
+  {
+    "data": {
+      "id": "thylakoid-convert-chemical-energy",
+      "source": "thylakoid",
+      "target": "chemical-energy",
+      "label": "convert",
+      "count": 1,
+      "confidence": 0.8
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "photosystem-II-catalyze-water-splitting",
+      "source": "photosystem-II",
+      "target": "water-splitting",
+      "label": "catalyze",
+      "count": 1,
+      "confidence": 0.85
+    },
+    "style": {
+      "line-color": "#3A5F7D",
+      "width": 2.3,
+      "target-arrow-color": "#3A5F7D",
+      "label": "catalyze"
+    }
+  },
+  {
+    "data": {
+      "id": "water-splitting-release-oxygen",
+      "source": "water-splitting",
+      "target": "oxygen",
+      "label": "release",
+      "count": 1,
+      "confidence": 0.85
+    },
+    "style": {
+      "line-color": "#3A5F7D",
+      "width": 2.3,
+      "target-arrow-color": "#3A5F7D",
+      "label": "release"
+    }
+  },
+  {
+    "data": {
+      "id": "water-splitting-release-proton",
+      "source": "water-splitting",
+      "target": "proton",
+      "label": "release",
+      "count": 1,
+      "confidence": 0.8
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "electron-transport-pump-proton",
+      "source": "electron-transport",
+      "target": "proton",
+      "label": "pump",
+      "count": 1,
+      "confidence": 0.8
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "gradient-store-energy",
+      "source": "gradient",
+      "target": "energy",
+      "label": "store",
+      "count": 1,
+      "confidence": 0.75
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "atp synthase-drive-attachment",
+      "source": "atp synthase",
+      "target": "attachment",
+      "label": "drive",
+      "count": 1,
+      "confidence": 0.75
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "phosphate group-create-adenosine-triphosphate",
+      "source": "phosphate group",
+      "target": "adenosine-triphosphate",
+      "label": "create",
+      "count": 1,
+      "confidence": 0.8
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "photon-re-energize-electron",
+      "source": "photon",
+      "target": "electron",
+      "label": "re-energize",
+      "count": 1,
+      "confidence": 0.75
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "electron-transfer-ferredoxin",
+      "source": "electron",
+      "target": "ferredoxin",
+      "label": "transfer",
+      "count": 1,
+      "confidence": 0.8
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "electron-transfer-NADP",
+      "source": "electron",
+      "target": "NADP",
+      "label": "transfer",
+      "count": 1,
+      "confidence": 0.8
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "light-reaction-produce-adenosine-triphosphate",
+      "source": "light-reaction",
+      "target": "adenosine-triphosphate",
+      "label": "produce",
+      "count": 1,
+      "confidence": 0.85
+    },
+    "style": {
+      "line-color": "#3A5F7D",
+      "width": 2.3,
+      "target-arrow-color": "#3A5F7D",
+      "label": "produce"
+    }
+  },
+  {
+    "data": {
+      "id": "light-reaction-produce-NADPH",
+      "source": "light-reaction",
+      "target": "NADPH",
+      "label": "produce",
+      "count": 1,
+      "confidence": 0.85
+    },
+    "style": {
+      "line-color": "#3A5F7D",
+      "width": 2.3,
+      "target-arrow-color": "#3A5F7D",
+      "label": "produce"
+    }
+  },
+  {
+    "data": {
+      "id": "light-reaction-release-oxygen",
+      "source": "light-reaction",
+      "target": "oxygen",
+      "label": "release",
+      "count": 1,
+      "confidence": 0.8
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "RuBisCO-attach-carbon-dioxide",
+      "source": "RuBisCO",
+      "target": "carbon-dioxide",
+      "label": "attach",
+      "count": 1,
+      "confidence": 0.85
+    },
+    "style": {
+      "line-color": "#3A5F7D",
+      "width": 2.3,
+      "target-arrow-color": "#3A5F7D",
+      "label": "attach"
+    }
+  },
+  {
+    "data": {
+      "id": "carbon-dioxide-split-3-phosphoglycerate",
+      "source": "carbon-dioxide",
+      "target": "3-phosphoglycerate",
+      "label": "split",
+      "count": 1,
+      "confidence": 0.75
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "adenosine-triphosphate-provide-energy",
+      "source": "adenosine-triphosphate",
+      "target": "energy",
+      "label": "provide",
+      "count": 1,
+      "confidence": 0.75
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "NADPH-provide-electron",
+      "source": "NADPH",
+      "target": "electron",
+      "label": "provide",
+      "count": 1,
+      "confidence": 0.8
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "3-phosphoglycerate-convert-G3P",
+      "source": "3-phosphoglycerate",
+      "target": "G3P",
+      "label": "convert",
+      "count": 1,
+      "confidence": 0.8
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "G3P-regenerate-ribulose-bisphosphate",
+      "source": "G3P",
+      "target": "ribulose-bisphosphate",
+      "label": "regenerate",
+      "count": 1,
+      "confidence": 0.75
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "light-reaction-convert-energy",
+      "source": "light-reaction",
+      "target": "energy",
+      "label": "convert",
+      "count": 1,
+      "confidence": 0.85
+    },
+    "style": {
+      "line-color": "#3A5F7D",
+      "width": 2.3,
+      "target-arrow-color": "#3A5F7D",
+      "label": "convert"
+    }
+  },
+  {
+    "data": {
+      "id": "calvin cycle-use-adenosine-triphosphate",
+      "source": "calvin cycle",
+      "target": "adenosine-triphosphate",
+      "label": "use",
+      "count": 1,
+      "confidence": 0.8
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "calvin cycle-use-NADPH",
+      "source": "calvin cycle",
+      "target": "NADPH",
+      "label": "use",
+      "count": 1,
+      "confidence": 0.8
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  },
+  {
+    "data": {
+      "id": "calvin cycle-fix-carbon-dioxide",
+      "source": "calvin cycle",
+      "target": "carbon-dioxide",
+      "label": "fix",
+      "count": 1,
+      "confidence": 0.85
+    },
+    "style": {
+      "line-color": "#3A5F7D",
+      "width": 2.3,
+      "target-arrow-color": "#3A5F7D",
+      "label": "fix"
+    }
+  },
+  {
+    "data": {
+      "id": "photosynthesis-transform-food",
+      "source": "photosynthesis",
+      "target": "food",
+      "label": "transform",
+      "count": 1,
+      "confidence": 0.75
+    },
+    "style": {
+      "line-color": "#7A8A9A",
+      "width": 2.3,
+      "target-arrow-color": "#7A8A9A",
+      "label": ""
+    }
+  }
+];
+
+// Initialize Cytoscape
+const cy = cytoscape({
+    container: document.getElementById('cy'),
+    elements: [...nodesData, ...edgesData],
+    style: [
+        {
+            selector: 'node',
+            style: {
+                'background-color': 'data(background-color)',
+                'width': '32',
+                'height': '32',
+                'label': 'data(label)',
+                'text-valign': 'center',
+                'text-halign': 'center',
+                'font-size': '10px',
+                'font-weight': '600',
+                'font-family': 'Segoe UI, -apple-system, sans-serif',
+                'color': '#2C3E50',
+                'text-outline-color': '#FAFAF8',
+                'text-outline-width': '0.5px',
+                'border-color': '#2C3E50',
+                'border-width': '1.5px',
+                'opacity': 0.95,
+                'z-index': 10,
+                'text-wrap': 'wrap',
+                'text-max-width': '28px',
+            }
+        },
+        {
+            selector: 'edge',
+            style: {
+                'line-color': 'data(line-color)',
+                'width': '1.5',
+                'target-arrow-color': 'data(line-color)',
+                'target-arrow-shape': 'triangle',
+                'arrow-scale': '1',
+                'curve-style': 'bezier',
+                'label': 'data(label)',
+                'font-size': '9px',
+                'font-family': 'Segoe UI, -apple-system, sans-serif',
+                'text-background-color': '#FAFAF8',
+                'text-background-padding': '2px',
+                'text-background-opacity': 0.85,
+                'text-background-shape': 'roundrectangle',
+                'color': '#5D6D7B',
+                'opacity': 0.85,
+            }
+        },
+        {
+            selector: 'node:selected',
+            style: {
+                'border-width': '3px',
+                'border-color': '#E67E22',
+                'z-index': 999,
+            }
+        },
+        {
+            selector: 'node:hover',
+            style: {
+                'opacity': 1,
+                'box-shadow': '0 0 8px rgba(44, 82, 130, 0.4)',
+                'border-width': '2.5px',
+            }
+        },
+    ],
+    layout: {
+        name: 'cose',
+        directed: true,
+        animate: false,
+        animationDuration: 500,
+        animationEasing: 'ease-in-out-cubic',
+        avoidOverlap: true,
+        avoidOverlapPadding: 20,
+        nodeSpacing: 20,
+        nodeDimensionsIncludeLabels: false,
+        fit: true,
+        padding: 20,
+        refresh: 30,
+        randomize: true,
+        componentSpacing: 100,
+        nodeRepulsion: 300,
+        edgeElasticity: 30,
+        nestingFactor: 0.5,
+        gravity: 0.05,
+        numIter: 4000,
+        initialTemp: 500,
+        coolingFactor: 0.88,
+        minTemp: 0.1,
+    },
+    wheelSensitivity: 0.1,
+});
+
+// Node click handler
+cy.on('tap', 'node', function(evt) {
+    const node = evt.target;
+    const data = node.data();
+    
+    const html = `
+        <div class="node-name">${data.label}</div>
+        <div class="info-row">
+            <span class="info-label">In-Degree:</span>
+            <span class="info-value">${data.in_degree}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Out-Degree:</span>
+            <span class="info-value">${data.out_degree}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Frequency:</span>
+            <span class="info-value">${data.frequency}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Confidence:</span>
+            <span class="info-value">${data.confidence}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Role:</span>
+            <span class="info-value">${data.role}</span>
+        </div>
+    `;
+    
+    document.getElementById('node-info').innerHTML = html;
+    
+    // Highlight connected nodes
+    cy.elements().removeClass('highlighted');
+    node.addClass('highlighted');
+    node.neighborhood().addClass('highlighted');
+});
+
+// Deselect on canvas click
+cy.on('tap', function(evt) {
+    if (evt.target === cy) {
+        cy.elements().removeClass('highlighted');
+        document.getElementById('node-info').innerHTML = '<span class="empty">Click a node to see details</span>';
+    }
+});
+
+console.log('Knowledge graph loaded. Nodes:', 29, 'Edges:', 28);
+</script>
+</body>
+</html>

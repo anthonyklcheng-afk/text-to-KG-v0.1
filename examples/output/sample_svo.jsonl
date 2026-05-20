@@ -1,0 +1,30 @@
+﻿{"segment_id": 1, "subject": "Chlorophyll", "verb": "absorb", "object": "light", "confidence": 0.85}
+{"segment_id": 2, "subject": "Photosynthesis", "verb": "capture", "object": "energy", "confidence": 0.80}
+{"segment_id": 3, "subject": "act", "verb": "capture", "object": "energy", "confidence": 0.75}
+{"segment_id": 4, "subject": "act", "verb": "build", "object": "food", "confidence": 0.75}
+{"segment_id": 5, "subject": "Thylakoid membranes", "verb": "capture", "object": "light energy", "confidence": 0.85}
+{"segment_id": 6, "subject": "Thylakoid membranes", "verb": "convert", "object": "chemical energy", "confidence": 0.80}
+{"segment_id": 7, "subject": "Photosystem II", "verb": "catalyze", "object": "water splitting", "confidence": 0.85}
+{"segment_id": 8, "subject": "Water splitting", "verb": "release", "object": "oxygen", "confidence": 0.85}
+{"segment_id": 9, "subject": "Water splitting", "verb": "release", "object": "protons", "confidence": 0.80}
+{"segment_id": 10, "subject": "Electron transport chain", "verb": "pump", "object": "H+", "confidence": 0.80}
+{"segment_id": 11, "subject": "H+ gradient", "verb": "store", "object": "energy", "confidence": 0.75}
+{"segment_id": 12, "subject": "ATP synthase", "verb": "drive", "object": "attachment", "confidence": 0.75}
+{"segment_id": 13, "subject": "Phosphate group", "verb": "create", "object": "ATP", "confidence": 0.80}
+{"segment_id": 14, "subject": "Photon", "verb": "re-energize", "object": "electron", "confidence": 0.75}
+{"segment_id": 15, "subject": "Electron", "verb": "transfer", "object": "ferredoxin", "confidence": 0.80}
+{"segment_id": 16, "subject": "Electron", "verb": "transfer", "object": "NADP+", "confidence": 0.80}
+{"segment_id": 17, "subject": "Light reactions", "verb": "produce", "object": "ATP", "confidence": 0.85}
+{"segment_id": 18, "subject": "Light reactions", "verb": "produce", "object": "NADPH", "confidence": 0.85}
+{"segment_id": 19, "subject": "Light reactions", "verb": "release", "object": "O2", "confidence": 0.80}
+{"segment_id": 20, "subject": "Rubisco", "verb": "attach", "object": "CO2", "confidence": 0.85}
+{"segment_id": 21, "subject": "CO2", "verb": "split", "object": "3-PGA", "confidence": 0.75}
+{"segment_id": 22, "subject": "ATP", "verb": "provide", "object": "energy", "confidence": 0.75}
+{"segment_id": 23, "subject": "NADPH", "verb": "provide", "object": "electrons", "confidence": 0.80}
+{"segment_id": 24, "subject": "3-PGA", "verb": "convert", "object": "G3P", "confidence": 0.80}
+{"segment_id": 25, "subject": "G3P", "verb": "regenerate", "object": "RuBP", "confidence": 0.75}
+{"segment_id": 26, "subject": "Light reactions", "verb": "convert", "object": "solar energy", "confidence": 0.85}
+{"segment_id": 27, "subject": "Calvin cycle", "verb": "use", "object": "ATP", "confidence": 0.80}
+{"segment_id": 28, "subject": "Calvin cycle", "verb": "use", "object": "NADPH", "confidence": 0.80}
+{"segment_id": 29, "subject": "Calvin cycle", "verb": "fix", "object": "CO2", "confidence": 0.85}
+{"segment_id": 30, "subject": "Photosynthesis", "verb": "transform", "object": "food", "confidence": 0.75}
